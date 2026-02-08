@@ -1,0 +1,17 @@
+<h2>Admin</h2>
+
+<div class="panel">
+  <div><strong>Subscribers:</strong> <%= @subscriber_count %> (<%= @confirmed_subscriber_count %> confirmed)</div>
+  <div><strong>Memes:</strong> <%= @meme_count %></div>
+  <div><strong>Campaigns:</strong> <%= @campaign_count %></div>
+
+  <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+    <%= link_to "Subscribers", admin_subscribers_path, class: "button" %>
+    <%= link_to "Memes", admin_memes_path, class: "button" %>
+    <%= link_to "Campaigns", admin_campaigns_path, class: "button" %>
+  </div>
+
+  <div class="small" style="margin-top:12px;">
+    Set <code>ADMIN_USERNAME</code> and <code>ADMIN_PASSWORD</code> in your env.
+  </div>
+</div>

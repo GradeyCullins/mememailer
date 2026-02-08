@@ -1,0 +1,7 @@
+<p>Confirm your subscription to MemeMailer:</p>
+
+<p>
+  <a href="<%= confirm_url(email: @subscriber.email, token: @token) %>">Confirm me</a>
+</p>
+
+<p>If you didn’t request this, ignore this email.</p>

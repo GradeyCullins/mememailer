@@ -1,0 +1,21 @@
+<h2>Subscribers</h2>
+<div class="panel">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>Confirmed</th>
+        <th>Created</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @subscribers.each do |s| %>
+        <tr>
+          <td><%= s.email %></td>
+          <td><%= s.confirmed? ? s.confirmed_at.strftime("%Y-%m-%d") : "no" %></td>
+          <td><%= s.created_at.strftime("%Y-%m-%d") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

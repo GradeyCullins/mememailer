@@ -1,0 +1,35 @@
+<h2>Memes</h2>
+
+<div style="margin: 12px 0;">
+  <%= link_to "Upload meme", new_admin_meme_path, class: "button" %>
+</div>
+
+<div class="panel">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Preview</th>
+        <th>Title</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @memes.each do |m| %>
+        <tr>
+          <td style="width: 140px;">
+            <% if m.image.attached? %>
+              <%= image_tag m.image.variant(resize_to_limit: [120, 120]), style: "border:1px solid #000;" %>
+            <% end %>
+          </td>
+          <td>
+            <div><strong><%= m.title %></strong></div>
+            <div class="small"><%= m.created_at.strftime("%Y-%m-%d %H:%M") %></div>
+          </td>
+          <td style="width: 120px;">
+            <%= button_to "Delete", admin_meme_path(m), method: :delete, form: { data: { turbo_confirm: "Delete this meme?" } }, class: "button" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

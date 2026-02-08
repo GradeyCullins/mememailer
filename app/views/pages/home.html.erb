@@ -1,0 +1,31 @@
+<div class="hero">
+  <h1>Give me your email.</h1>
+  <p>You’ll get a <strong>weekly email</strong> with funny memes. That’s it.</p>
+
+  <div class="panel">
+    <%= form_with model: @subscriber, url: subscribe_path, local: true do |f| %>
+      <div class="form-row">
+        <%= f.email_field :email, placeholder: "you@domain.com", required: true, autocomplete: "email" %>
+        <%= f.submit "Send memes", class: "button" %>
+      </div>
+      <div class="small" style="margin-top:10px;">
+        Double opt-in. No spam. Unsubscribe link coming soon.
+      </div>
+    <% end %>
+
+    <% if @subscriber&.errors&.any? %>
+      <div class="small" style="margin-top:10px; color:#000;">
+        <strong>Fix:</strong> <%= @subscriber.errors.full_messages.to_sentence %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="small">
+    <strong>FAQ</strong><br>
+    Q: What do I get? A: memes.<br>
+    Q: How often? A: weekly.<br>
+    Q: Any gradients? A: absolutely not.
+  </div>
+</div>

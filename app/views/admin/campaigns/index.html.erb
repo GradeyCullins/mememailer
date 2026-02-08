@@ -1,0 +1,26 @@
+<h2>Campaigns</h2>
+
+<div style="margin: 12px 0;">
+  <%= link_to "New campaign", new_admin_campaign_path, class: "button" %>
+</div>
+
+<div class="panel">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Subject</th>
+        <th>Status</th>
+        <th>Created</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @campaigns.each do |c| %>
+        <tr>
+          <td><%= link_to c.subject, admin_campaign_path(c) %></td>
+          <td><%= c.sent? ? "sent" : "draft" %></td>
+          <td><%= c.created_at.strftime("%Y-%m-%d") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

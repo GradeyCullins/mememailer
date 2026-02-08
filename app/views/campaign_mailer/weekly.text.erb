@@ -1,0 +1,14 @@
+<%= @campaign.subject %>
+
+<%= @campaign.body.to_s %>
+
+---
+
+<% @memes.each do |meme| %>
+<%= meme.title %>
+<%= rails_blob_url(meme.image, only_path: false) %>
+
+<% end %>
+
+Unsubscribe:
+<%= @unsubscribe_url %>

@@ -1,0 +1,2 @@
+web: export PATH="$HOME/.asdf/shims:$HOME/.asdf/bin:$PATH"; bin/rails server -p 3000 -b 127.0.0.1
+mailpit: mailpit --listen 127.0.0.1:8025 --smtp 127.0.0.1:1025

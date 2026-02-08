@@ -1,0 +1,21 @@
+<h2>New campaign</h2>
+
+<div class="panel">
+  <%= form_with model: @campaign, url: admin_campaigns_path, local: true do |f| %>
+    <div style="margin-bottom:10px;">
+      <div class="small">Subject</div>
+      <%= f.text_field :subject, required: true %>
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <div class="small">Body (optional)</div>
+      <%= f.text_area :body %>
+    </div>
+
+    <%= f.submit "Create", class: "button" %>
+  <% end %>
+
+  <% if @campaign.errors.any? %>
+    <div class="small" style="margin-top:12px;"><%= @campaign.errors.full_messages.to_sentence %></div>
+  <% end %>
+</div>

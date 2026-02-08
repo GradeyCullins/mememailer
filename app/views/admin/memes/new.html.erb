@@ -1,0 +1,26 @@
+<h2>Upload meme</h2>
+
+<div class="panel">
+  <%= form_with model: @meme, url: admin_memes_path, local: true do |f| %>
+    <div style="margin-bottom:10px;">
+      <div class="small">Title</div>
+      <%= f.text_field :title, required: true %>
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <div class="small">Alt text (optional)</div>
+      <%= f.text_field :alt_text %>
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <div class="small">Image</div>
+      <%= f.file_field :image, required: true, accept: "image/*" %>
+    </div>
+
+    <%= f.submit "Upload", class: "button" %>
+  <% end %>
+
+  <% if @meme.errors.any? %>
+    <div class="small" style="margin-top:12px;"><%= @meme.errors.full_messages.to_sentence %></div>
+  <% end %>
+</div>

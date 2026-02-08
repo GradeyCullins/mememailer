@@ -1,0 +1,64 @@
+<h2>Campaign</h2>
+
+<div class="panel">
+  <div><strong>Subject:</strong> <%= @campaign.subject %></div>
+  <div class="small"><strong>Status:</strong> <%= @campaign.sent? ? "sent" : "draft" %></div>
+
+  <% if @campaign.body.present? %>
+    <div style="margin-top:10px;">
+      <div class="small">Body</div>
+      <div><%= simple_format(@campaign.body) %></div>
+    </div>
+  <% end %>
+
+  <div style="margin-top:14px;">
+    <% if @campaign.sent? %>
+      <div class="small">Sent at: <%= @campaign.sent_at.strftime("%Y-%m-%d %H:%M") %></div>
+    <% else %>
+      <%= button_to "Send now", send_now_admin_campaign_path(@campaign), method: :post, form: { data: { turbo_confirm: "Send this campaign to ALL confirmed subscribers now?" } }, class: "button" %>
+      <div class="small" style="margin-top:8px;">Requires at least 1 meme attached.</div>
+    <% end %>
+  </div>
+</div>
+
+<div style="margin-top:18px;" class="panel">
+  <h3 style="margin-top:0;">Memes in this email</h3>
+
+  <% if @campaign.memes.any? %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Preview</th>
+          <th>Title</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @campaign.campaign_memes.each do |cm| %>
+          <tr>
+            <td style="width:140px;">
+              <%= image_tag cm.meme.image.variant(resize_to_limit: [120, 120]), style: "border:1px solid #000;" if cm.meme.image.attached? %>
+            </td>
+            <td><strong><%= cm.meme.title %></strong></td>
+            <td style="width: 120px;">
+              <%= button_to "Remove", admin_campaign_campaign_meme_path(@campaign, cm), method: :delete, class: "button" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <div class="small">No memes attached yet.</div>
+  <% end %>
+
+  <hr>
+
+  <h3>Add a meme</h3>
+  <%= form_with url: admin_campaign_campaign_memes_path(@campaign), local: true do |f| %>
+    <div class="form-row">
+      <%= select_tag "campaign_meme[meme_id]", options_from_collection_for_select(@memes, :id, :title), include_blank: "Select a meme", style: "border:2px solid #000; padding: 12px;" %>
+      <%= f.submit "Add", class: "button" %>
+    </div>
+    <div class="small" style="margin-top:8px;">Upload more memes in <a href="<%= admin_memes_path %>">Memes</a>.</div>
+  <% end %>
+</div>
